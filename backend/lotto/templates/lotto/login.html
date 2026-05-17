@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>로또 서비스 - 로그인</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 flex items-center justify-center min-h-screen p-4">
+    <div class="max-w-md w-full bg-white p-8 rounded-2xl shadow-md border border-gray-100 space-y-6">
+        <div class="text-center">
+            <h1 class="text-2xl font-black text-indigo-600">🎰 LOTTO LOGIN</h1>
+            <p class="text-xs text-gray-400 mt-1">로또 구매 및 당첨 조회를 위해 로그인하세요.</p>
+        </div>
+        <form method="POST" class="space-y-4">
+            {% csrf_token %}
+            <div class="space-y-2 text-sm font-medium text-gray-600">
+                {{ form.as_p }}
+            </div>
+            <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 rounded-xl text-sm shadow-sm transition-colors mt-2">
+                로그인 완료
+            </button>
+        </form>
+        <div class="text-center text-xs text-gray-500 pt-2 border-t border-gray-100">
+            아직 계정이 없으신가요? <a href="{% url 'signup' %}" class="text-indigo-600 font-bold hover:underline">회원가입 하기</a>
+        </div>
+    </div>
+</body>
+</html>
